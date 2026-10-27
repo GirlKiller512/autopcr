@@ -17,18 +17,19 @@ jinja2>=3.1.6,<4
 markupsafe>=2.1.5,<4
 unitypy>=1.10.18,<1.11
 sqlalchemy>=2.0.17,<3
-pillow>=9.5.0
+pillow>=9.5.0,<14
 brotli>=1.2.1,<2
 quart-rate-limiter>=0.9,<0.10
 quart-auth>=0.11,<0.12
 quart-compress>=0.2.1,<0.3
 dataclasses-json>=0.6.7,<0.7
-pulp>=2.8,<3
+pulp[cbc]>=2.8.0,<5,!=3.0.1
 openpyxl>=3.1.5,<4
-networkx>=3.4.2
+networkx>=3.4.2,<4
 
 # JJC Bot inference, nickname parsing and simulator DTOs
 pygtrie>=2.5,<3
 zhconv>=1.4.3,<2
-numpy~=1.26.4
+numpy~=1.26.4; python_version < '3.12'
+numpy>=1.26,<3; python_version >= '3.12'
 onnxruntime>=1.19,<2

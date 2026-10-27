@@ -1,7 +1,7 @@
 [project]
 authors = []
 name = "autopcr"
-requires-python = ">=3.10,<3.11"
+requires-python = ">=3.10,<3.16"
 version = "0.1.0"
 dependencies = [
     "aiohttp>=3.14.4,<4",
@@ -22,18 +22,19 @@ dependencies = [
     "markupsafe>=2.1.5,<4",
     "unitypy>=1.10.18,<1.11",
     "sqlalchemy>=2.0.17,<3",
-    "pillow>=9.5.0",
+    "pillow>=9.5.0,<14",
     "brotli>=1.2.1,<2",
     "quart-rate-limiter>=0.9,<0.10",
     "quart-auth>=0.11,<0.12",
     "quart-compress>=0.2.1,<0.3",
     "dataclasses-json>=0.6.7,<0.7",
-    "pulp>=2.8,<3",
+    "pulp[cbc]>=2.8.0,<5,!=3.0.1",
     "openpyxl>=3.1.5,<4",
-    "networkx>=3.4.2",
+    "networkx>=3.4.2,<4",
     "pygtrie>=2.5,<3",
     "zhconv>=1.4.3,<2",
-    "numpy~=1.26.4",
+    "numpy~=1.26.4; python_version < '3.12'",
+    "numpy>=1.26,<3; python_version >= '3.12'",
     "onnxruntime>=1.19,<2",
 ]
 
@@ -50,7 +51,7 @@ download_web = { cmd = "python3 _download_web.py" }
 server = { cmd = "python3 _httpserver_test.py" }
 
 [tool.pixi.dependencies]
-python = "3.10.*"
+python = "3.12.*"
 pixi-pycharm = ">=0.0.8,<0.0.9"
 
 [tool.pixi.host-dependencies]
